@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgroBloom | Crop Recommendation System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+
+        #about {
+    padding: 90px 7%;
+    background: #f4f7ef;
+}
+
+#about .section-heading h2,
+#features .section-heading h2 {
+    color: #183b20;
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+#about .section-heading > p,
+#features .section-heading > p {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 45px;
+}
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.35),
+                    rgba(0,0,0,0.45)
+                ),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef")
+                center/cover no-repeat;
+
+            padding: 25px 6%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(0,0,0,0.80);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 12px 25px;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+            font-size: 23px;
+        }
+
+        .navbar-brand span {
+            color: #b9f33b;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 13px;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #b9f33b !important;
+        }
+
+        .contact-btn {
+            background: #b9f33b;
+            color: #15220a !important;
+            border-radius: 30px;
+            padding: 9px 22px;
+            font-weight: 600;
+        }
+
+        /* HERO CONTENT */
+
+        .hero-content {
+            text-align: center;
+            margin: auto;
+            padding: 100px 10px;
+        }
+
+        .rating {
+            color: #d5ff54;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(34px, 5vw, 65px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 15px;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 13px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            margin: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-green {
+            background: #b9f33b;
+            color: #17240b;
+        }
+
+        .btn-dark {
+            background: #101010;
+            color: white;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-4px);
+            opacity: 0.9;
+        }
+
+        /* BOTTOM BADGES */
+
+        .hero-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-bottom: 20px;
+        }
+
+        .badge-box {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        /* FORM SECTION */
+
+        .form-section {
+            padding: 80px 7%;
+            background: #f4f7ef;
+            color: #222;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #183b20;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-card {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #29452c;
+        }
+
+        .form-control {
+            padding: 13px;
+            border-radius: 12px;
+            border: 1px solid #dce5d8;
+            background: #f9fbf7;
+        }
+
+        .form-control:focus {
+            border-color: #83bb36;
+            box-shadow: 0 0 0 3px rgba(131,187,54,0.15);
+        }
+
+        .predict-btn {
+            background: #79a92e;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            background: #527e1c;
+            transform: translateY(-3px);
+        }
+
+        /* RESULT CARD */
+
+        .result-card {
+            max-width: 600px;
+            margin: 35px auto 0;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            background: #e9f7dd;
+            border: 1px solid #c5e6a7;
+            color: #24451c;
+        }
+
+        .result-card h3 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .result-card p {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #142719;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width:768px) {
+
+            .hero {
+                min-height: 90vh;
+                padding: 20px;
+            }
+
+            .navbar {
+                border-radius: 18px;
+            }
+
+            .hero-content {
+                padding: 80px 5px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-bottom {
+                gap: 10px;
+            }
+
+            .badge-box {
+                font-size: 10px;
+                padding: 10px;
+            }
+
+            .form-section {
+                padding: 55px 18px;
+            }
+
+            .form-card {
+                padding: 25px 18px;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+        }
+		/* ABOUT CARDS */
+
+.about-cards {
+    max-width: 1200px;
+    margin: 50px auto 0;
+}
+
+.about-card {
+    height: 100%;
+    padding: 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid #e4ecd9;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(30,70,25,0.07);
+    transition: all 0.35s ease;
+    overflow: hidden;
+}
+
+.about-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 20px 40px rgba(30,70,25,0.13);
+}
+
+.about-card .feature-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    display: block;
+}
+
+.about-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    background: #eff8e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.about-card h4 {
+    color: #183b20;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.about-tag {
+    display: inline-block;
+    margin-top: 15px;
+    color: #699b2d;
+    font-size: 12px;
+    font-weight: 700;
+}
+/* ===== PREMIUM FEATURES SECTION ===== */
+
+#features {
+    padding: 100px 7%;
+    background: linear-gradient(135deg, #f4f8ed, #eaf3df);
+}
+
+/* Section Heading */
+
+#features .section-heading h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #153c20;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+#features .section-heading > p {
+    font-size: 15px;
+    color: #71806e;
+    margin-bottom: 55px;
+}
+
+/* Feature Cards */
+
+#features .form-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+    padding: 40px 25px;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f7fbf2
+    );
+
+    border: 1px solid #e2ecd9;
+
+    box-shadow:
+        0 10px 35px rgba(40, 80, 30, 0.06);
+
+    transition: all 0.4s ease;
+}
+
+/* Decorative Circle */
+
+#features .form-card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(143, 190, 83, 0.10);
+    border-radius: 50%;
+    top: -45px;
+    right: -35px;
+    transition: 0.4s;
+}
+
+/* Hover Effect */
+
+#features .form-card:hover {
+    transform: translateY(-12px);
+
+    box-shadow:
+        0 20px 45px rgba(44, 91, 35, 0.13);
+
+    border-color: #a9d27c;
+}
+
+#features .form-card:hover::before {
+    transform: scale(1.5);
+}
+
+/* Card Heading */
+
+#features .form-card h4 {
+    position: relative;
+    color: #214b27;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Card Description */
+
+#features .form-card p {
+    position: relative;
+    color: #778273;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 768px) {
+
+    #features {
+        padding: 65px 20px;
+    }
+
+    #features .section-heading h2 {
+        font-size: 30px;
+    }
+
+    #features .form-card {
+        min-height: 220px;
+        padding: 35px 20px;
+    }
+
+}
+/* FEATURE CARD IMAGES */
+
+#features .feature-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    transition: transform 0.4s ease;
+}
+
+#features .form-card {
+    padding: 20px;
+}
+
+#features .form-card:hover .feature-image {
+    transform: scale(1.03);
+}
+
+#features .form-card h4 {
+    margin-top: 10px;
+}
+
+#features .form-card {
+    overflow: hidden;
+}
+/* AGRICULTURAL FEATURE IMAGES */
+
+#features .feature-image {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+#features .form-card {
+    overflow: hidden;
+}
+
+#features .form-card:hover .feature-image {
+    transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+    #features .feature-image {
+        height: 190px;
+    }
+}
+    
+/* =========================================================
+   AGROBLOOM - SECOND GLASSMORPHIC DESIGN
+   Keeps the existing page sections and form field names.
+   ========================================================= */
+
+:root {
+    --agro-deep: #073b1d;
+    --agro-green: #247a20;
+    --agro-bright: #a6e52c;
+    --agro-glass: rgba(255, 255, 255, .56);
+    --agro-border: rgba(255, 255, 255, .78);
+}
+
+#recommendation {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 75px 5% 85px;
+    background:
+        linear-gradient(rgba(5, 47, 20, .17), rgba(5, 47, 20, .28)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85")
+        center/cover fixed no-repeat;
+}
+
+#recommendation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(120deg, rgba(231, 248, 217, .22), rgba(15, 82, 29, .16));
+}
+
+#recommendation .section-heading {
+    margin-bottom: 28px;
+}
+
+#recommendation .section-heading h2 {
+    color: #073b1d;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.4px;
+    text-shadow: 0 2px 18px rgba(255,255,255,.55);
+}
+
+#recommendation .section-heading h2::before {
+    content: "🌱 ";
+}
+
+#recommendation .section-heading p {
+    color: #123b20;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#recommendation .form-card {
+    max-width: 1320px;
+    padding: 34px 38px 30px;
+    border-radius: 30px;
+    background: rgba(238, 249, 230, .43);
+    border: 1.5px solid rgba(255, 255, 255, .8);
+    -webkit-backdrop-filter: blur(19px);
+    backdrop-filter: blur(19px);
+    box-shadow: 0 18px 55px rgba(6, 45, 18, .18),
+                inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+#recommendation .form-label {
+    color: #103c1d;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+#recommendation .form-label::before {
+    margin-right: 8px;
+    font-size: 17px;
+}
+#recommendation .col-md-4:nth-child(1) .form-label::before { content: "🌱"; }
+#recommendation .col-md-4:nth-child(2) .form-label::before { content: "⚗️"; }
+#recommendation .col-md-4:nth-child(3) .form-label::before { content: "🧪"; }
+#recommendation .col-md-4:nth-child(4) .form-label::before { content: "🌡️"; }
+#recommendation .col-md-4:nth-child(5) .form-label::before { content: "💧"; }
+#recommendation .col-md-4:nth-child(6) .form-label::before { content: "🧫"; }
+#recommendation .col-md-4:nth-child(7) .form-label::before { content: "🌧️"; }
+
+#recommendation .form-control {
+    min-height: 54px;
+    padding: 13px 18px;
+    color: #233b29;
+    font-size: 15px;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 4px rgba(26, 65, 29, .06);
+    transition: .25s ease;
+}
+
+#recommendation .form-control::placeholder {
+    color: #667267;
+}
+
+#recommendation .form-control:focus {
+    background: rgba(255,255,255,.9);
+    border-color: #7fca38;
+    box-shadow: 0 0 0 4px rgba(126, 202, 56, .19);
+    transform: translateY(-1px);
+}
+
+#recommendation .predict-btn {
+    min-width: 330px;
+    min-height: 60px;
+    padding: 14px 32px;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    border: 2px solid rgba(207,255,90,.9);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #2e9d16, #07521c 75%);
+    box-shadow: 0 0 0 4px rgba(255,255,255,.22),
+                0 8px 24px rgba(21, 93, 19, .38),
+                inset 0 1px 0 rgba(255,255,255,.35);
+    transition: .25s ease;
+}
+
+#recommendation .predict-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #45b91e, #08601e 75%);
+    box-shadow: 0 0 0 5px rgba(206,255,94,.22),
+                0 13px 30px rgba(21, 93, 19, .42);
+}
+
+/* Prediction card: image + crop details in a wide glass panel */
+.crop-result-card {
+    max-width: 1240px;
+    margin: 28px auto 0;
+    padding: 22px;
+    border-radius: 28px;
+    color: #0a3519;
+    background: rgba(245, 252, 235, .78);
+    border: 1.5px solid rgba(255,255,255,.9);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 18px 50px rgba(7, 54, 20, .2),
+                inset 0 1px 0 rgba(255,255,255,.9);
+    animation: cropCardEnter .55s ease both;
+}
+
+.crop-result-heading {
+    width: fit-content;
+    margin: 0 auto 20px;
+    padding: 10px 30px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+    border-radius: 40px;
+    background: linear-gradient(110deg, #0b4b1d, #267d1c);
+    box-shadow: 0 7px 18px rgba(18, 91, 25, .25);
+}
+
+.crop-result-layout {
+    display: grid;
+    grid-template-columns: minmax(240px,  .9fr) minmax(260px, 1fr) minmax(300px, 1.1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.crop-result-image {
+    width: 100%;
+    height: 270px;
+    display: block;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 3px solid rgba(255,255,255,.95);
+    box-shadow: 0 8px 22px rgba(25, 65, 24, .17);
+    background: #e7f0dc;
+}
+
+.crop-result-main h3 {
+    margin: 0 0 8px;
+    color: #073b1d;
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 850;
+}
+
+.crop-result-main h3::before {
+    content: "🌿 ";
+    font-size: .72em;
+}
+
+.crop-scientific-name {
+    color: #23462b;
+    font-size: 17px;
+    font-style: italic;
+    margin-bottom: 16px;
+}
+
+.crop-description {
+    color: #273f2b;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.crop-detail-list {
+    overflow: hidden;
+    border: 1px solid rgba(120, 175, 73, .32);
+    border-radius: 18px;
+    background: rgba(255,255,255,.42);
+}
+
+.crop-detail {
+    display: grid;
+    grid-template-columns: minmax(110px, .85fr) 1.15fr;
+    gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid rgba(120, 175, 73, .25);
+}
+
+.crop-detail:last-child { border-bottom: 0; }
+
+.crop-detail strong {
+    color: #16491e;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.crop-detail span {
+    color: #263c28;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.crop-about {
+    margin: 20px 0 0;
+    padding: 15px 18px;
+    color: #183e20;
+    line-height: 1.65;
+    border: 1px solid rgba(122, 181, 71, .35);
+    border-radius: 16px;
+    background: rgba(218, 242, 190, .55);
+}
+
+.crop-about strong { color: #0d4a1b; }
+
+@keyframes cropCardEnter {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer in the reference design */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px 25px;
+    padding: 22px 5%;
+    background: linear-gradient(100deg, #06391c, #0b5127);
+    color: #fff;
+    text-align: left;
+}
+
+footer h5 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+footer p {
+    margin: 0;
+    color: rgba(255,255,255,.9);
+}
+
+footer .footer-tagline {
+    letter-spacing: .3px;
+}
+
+@media (max-width: 992px) {
+    .crop-result-layout {
+        grid-template-columns: minmax(220px, .8fr) 1fr;
+    }
+    .crop-detail-list {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    #recommendation {
+        padding: 55px 16px 65px;
+        background-attachment: scroll;
+    }
+    #recommendation .form-card {
+        padding: 24px 18px;
+        border-radius: 22px;
+    }
+    #recommendation .predict-btn {
+        min-width: 0;
+        width: 100%;
+    }
+    .crop-result-card {
+        padding: 15px;
+        border-radius: 22px;
+    }
+    .crop-result-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .crop-result-image {
+        height: 230px;
+    }
+    .crop-result-heading {
+        width: 100%;
+        font-size: 17px;
+    }
+    .crop-detail {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+/* CROP GUIDE */
+.crop-guide-section{display:none;position:fixed;inset:0;z-index:2000;overflow-y:auto;padding:88px 6%;background:linear-gradient(180deg,#f7faef,#edf5e5);color:#183b20}
+.crop-guide-section.open{display:block;animation:guideIn .3s ease both}
+@keyframes guideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.guide-open{overflow:hidden}
+.crop-guide-close{position:fixed;top:18px;right:24px;z-index:2001;display:flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:30px;background:#103d1d;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 22px #10351a40;cursor:pointer}
+.crop-guide-close:hover{background:#26752b}
+.crop-guide-heading{max-width:850px;margin:0 auto 42px;text-align:center}
+.crop-guide-eyebrow{display:inline-block;margin-bottom:12px;padding:8px 15px;border-radius:30px;background:#e3f2d2;color:#467b25;font-size:11px;font-weight:800;letter-spacing:1.3px}
+.crop-guide-heading h2{margin:0 0 12px;color:#153c20;font-size:clamp(30px,4vw,44px);font-weight:800}
+.crop-guide-heading>p{color:#71806e;font-size:15px;line-height:1.8}
+.crop-guide-search{display:flex;align-items:center;gap:12px;max-width:600px;margin:26px auto 0;padding:8px 14px;border:1px solid #dce9d1;border-radius:16px;background:#fff;box-shadow:0 8px 25px #234b190f}
+.crop-guide-search>span{color:#6b9c35;font-size:25px}
+.crop-guide-search input{width:100%;min-width:0;padding:9px 0;border:0;outline:0;color:#203b24;background:transparent;font:inherit;font-size:14px}
+.crop-guide-search small{flex:0 0 auto;color:#6d8c59;font-size:11px;font-weight:700}
+.crop-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1440px;margin:auto}
+.crop-guide-card{overflow:hidden;border:1px solid #e1ead8;border-radius:22px;background:#fff;box-shadow:0 10px 30px #1c41120b;transition:transform .25s,box-shadow .25s}
+.crop-guide-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #1c41121f}
+.crop-guide-image-wrap{position:relative;height:190px;overflow:hidden;background:#e7f0dc}
+.crop-guide-image-wrap img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+.crop-guide-card:hover img{transform:scale(1.045)}
+.crop-guide-tag{position:absolute;left:14px;bottom:13px;padding:6px 11px;border-radius:30px;color:#23451d;background:#ffffffeb;font-size:10px;font-weight:800}
+.crop-guide-body{padding:20px}
+.crop-guide-body h3{margin:0 0 3px;color:#194521;font-size:22px;font-weight:800}
+.crop-guide-scientific{margin:0 0 12px;color:#7b8b74;font-size:12px;font-style:italic}
+.crop-guide-description{min-height:42px;margin:0 0 16px;color:#647261;font-size:12px;line-height:1.7}
+.crop-guide-details{border-top:1px solid #edf1e8}
+.crop-guide-details div{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #edf1e8}
+.crop-guide-details div:last-child{border-bottom:0}
+.crop-guide-details b{color:#315d2c;font-size:11px;font-weight:800}
+.crop-guide-details span{color:#687566;font-size:11px;line-height:1.55}
+.crop-guide-empty{padding:25px;text-align:center;color:#6b7c64}
+.crop-guide-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1440px;margin:48px auto 0;padding:28px 32px;border-radius:22px;color:#fff;background:linear-gradient(110deg,#103d1d,#26752b);box-shadow:0 14px 35px #14491926}
+.crop-guide-cta h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.crop-guide-cta p{margin:0;color:#ffffffcc;font-size:13px}
+.crop-guide-cta a{flex:0 0 auto;padding:13px 20px;border-radius:30px;color:#17330c;background:#b9f33b;text-decoration:none;font-size:13px;font-weight:800}
+.crop-guide-cta a:hover{background:#c9ff58}
+@media(max-width:992px){.crop-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.crop-guide-section{padding:60px 17px}.crop-guide-grid{grid-template-columns:1fr;gap:18px}.crop-guide-cta{flex-direction:column;align-items:flex-start;padding:24px}.crop-guide-cta a{width:100%;text-align:center}.crop-guide-details div{grid-template-columns:90px 1fr}}
+
+
+/* LOGGED-IN USER CHIP */
+.user-chip{display:flex;align-items:center;gap:10px;margin:0 0 0 12px;color:#fff;font-size:13px;white-space:nowrap}
+.user-chip button{padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:transparent;color:#fff;font-size:12px;font-weight:600;transition:.25s}
+.user-chip button:hover{background:#fff;color:#103d1d}
+@media(max-width:992px){.user-chip{margin:12px 0 4px}}
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+
+        <a class="navbar-brand" href="/">
+            🌱 Agro<span>Bloom</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#recommendation">Crop Recommendation</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#crop-guide" data-open-guide>Crop Guide</a>
+                </li>
+
+            </ul>
+
+            <a href="#recommendation" class="hero-btn contact-btn">
+                Get Started
+            </a>
+
+            <form action="{{ url_for('logout') }}" method="POST" class="user-chip">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <span title="Free customer account">👤 {{ current_user_name }}</span>
+                <button type="submit">Log out</button>
+            </form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO TEXT -->
+
+    <div class="hero-content">
+
+        <div class="rating">
+            ⭐ Smart Agriculture Technology
+        </div>
+
+        <h1>
+            Grow Green, Grow Better<br>
+            Empowering Agriculture
+        </h1>
+
+        <p>
+            Discover smarter farming solutions and find the most suitable
+            crops with the power of Machine Learning.
+        </p>
+
+        <a href="#recommendation" class="hero-btn btn-green">
+            Get Started →
+        </a>
+
+        <a href="#about" class="hero-btn btn-dark">
+            Learn More
+        </a>
+
+    </div>
+
+
+    <!-- BOTTOM BADGES -->
+
+    <div class="hero-bottom">
+
+        <div class="badge-box">
+            🌿 Smart Crop Selection
+        </div>
+
+        <div class="badge-box">
+            Scroll Down ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CROP GUIDE SECTION -->
+<section id="crop-guide" class="crop-guide-section" aria-label="Crop guide">
+  <button type="button" class="crop-guide-close" id="cropGuideClose" aria-label="Close crop guide">✕ Close</button>
+  <div class="crop-guide-heading">
+    <span class="crop-guide-eyebrow">🌾 AGROBLOOM FIELD GUIDE</span>
+    <h2>Explore the Crop Guide</h2>
+    <p>Explore the crops supported by AgroBloom and learn about their soil, climate, water needs and growing tips.</p>
+    <label class="crop-guide-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" id="cropGuideSearch" placeholder="Search crop, soil type or climate..." aria-label="Search crop guide">
+      <small id="cropGuideCount">22 crops</small>
+    </label>
+  </div>
+  <div class="crop-guide-grid" id="cropGuideGrid">
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Rice'] }}" alt="Rice crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Rice</h3>
+          <p class="crop-guide-scientific">Oryza sativa</p>
+          <p class="crop-guide-description">Major cereal crop grown in warm, moist regions.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Clayey or loamy soil that holds water</span></div>
+            <div><b>Climate</b><span>Warm, humid climate</span></div>
+            <div><b>Water</b><span>High; varies by variety</span></div>
+            <div><b>Growing tip</b><span>Maintain suitable water levels and keep the field weed-free.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Maize'] }}" alt="Maize crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Maize</h3>
+          <p class="crop-guide-scientific">Zea mays</p>
+          <p class="crop-guide-description">Used for food, animal feed and industrial products.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained fertile loamy soil</span></div>
+            <div><b>Climate</b><span>Warm and sunny</span></div>
+            <div><b>Water</b><span>Moderate; regular moisture</span></div>
+            <div><b>Growing tip</b><span>Provide sunlight and avoid waterlogging.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Jute'] }}" alt="Jute crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Jute</h3>
+          <p class="crop-guide-scientific">Corchorus olitorius / Corchorus capsularis</p>
+          <p class="crop-guide-description">Natural fibre used for sacks, ropes and biodegradable products.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Fertile alluvial loam</span></div>
+            <div><b>Climate</b><span>Warm, humid and rainy</span></div>
+            <div><b>Water</b><span>High moisture</span></div>
+            <div><b>Growing tip</b><span>Warm weather and sufficient rainfall support fibre growth.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Cotton'] }}" alt="Cotton crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Cotton</h3>
+          <p class="crop-guide-scientific">Gossypium spp.</p>
+          <p class="crop-guide-description">Important fibre crop needing a long warm growing season.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Deep, well-drained black or alluvial soil</span></div>
+            <div><b>Climate</b><span>Warm, with a dry period during boll opening</span></div>
+            <div><b>Water</b><span>Moderate; avoid waterlogging</span></div>
+            <div><b>Growing tip</b><span>Ensure good drainage and monitor pests.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Coconut'] }}" alt="Coconut crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Coconut</h3>
+          <p class="crop-guide-scientific">Cocos nucifera</p>
+          <p class="crop-guide-description">Tropical crop valued for fruit, oil and fibre.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained sandy or loamy soil</span></div>
+            <div><b>Climate</b><span>Warm, humid tropical</span></div>
+            <div><b>Water</b><span>Regular moisture</span></div>
+            <div><b>Growing tip</b><span>Add organic matter and avoid waterlogged roots.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Papaya'] }}" alt="Papaya crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Papaya</h3>
+          <p class="crop-guide-scientific">Carica papaya</p>
+          <p class="crop-guide-description">Fast-growing fruit crop for warm conditions.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained sandy loam</span></div>
+            <div><b>Climate</b><span>Warm and frost-free</span></div>
+            <div><b>Water</b><span>Regular; avoid standing water</span></div>
+            <div><b>Growing tip</b><span>Protect plants from strong winds and waterlogging.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Orange'] }}" alt="Orange crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Orange</h3>
+          <p class="crop-guide-scientific">Citrus × sinensis</p>
+          <p class="crop-guide-description">Citrus fruit known for its juice and vitamin C.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Subtropical to warm</span></div>
+            <div><b>Water</b><span>Regular, balanced watering</span></div>
+            <div><b>Growing tip</b><span>Maintain drainage and provide sunlight.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Apple'] }}" alt="Apple crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Apple</h3>
+          <p class="crop-guide-scientific">Malus domestica</p>
+          <p class="crop-guide-description">Temperate fruit crop requiring suitable climate and variety.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Cool; many varieties need winter chilling</span></div>
+            <div><b>Water</b><span>Moderate and consistent</span></div>
+            <div><b>Growing tip</b><span>Choose a variety suited to local winter temperatures.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Muskmelon'] }}" alt="Muskmelon crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Muskmelon</h3>
+          <p class="crop-guide-scientific">Cucumis melo</p>
+          <p class="crop-guide-description">Warm-season vine producing sweet, aromatic fruit.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Sandy loam with good drainage</span></div>
+            <div><b>Climate</b><span>Warm, sunny and relatively dry</span></div>
+            <div><b>Water</b><span>Regular during growth; reduce near ripening</span></div>
+            <div><b>Growing tip</b><span>Avoid waterlogging and allow vines to spread.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Watermelon'] }}" alt="Watermelon crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Watermelon</h3>
+          <p class="crop-guide-scientific">Citrullus lanatus</p>
+          <p class="crop-guide-description">Warm-season vine with high-water-content fruit.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Sandy or sandy-loam soil</span></div>
+            <div><b>Climate</b><span>Warm and sunny</span></div>
+            <div><b>Water</b><span>Regular during fruit development</span></div>
+            <div><b>Growing tip</b><span>Use well-drained soil; avoid excess water near harvest.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Grapes'] }}" alt="Grapes crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Grapes</h3>
+          <p class="crop-guide-scientific">Vitis vinifera</p>
+          <p class="crop-guide-description">Grown for fresh fruit, juice and dried products.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained sandy loam or loam</span></div>
+            <div><b>Climate</b><span>Warm and sunny, with suitable dry periods</span></div>
+            <div><b>Water</b><span>Controlled by growth stage</span></div>
+            <div><b>Growing tip</b><span>Provide support and prune vines appropriately.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Mango'] }}" alt="Mango crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Mango</h3>
+          <p class="crop-guide-scientific">Mangifera indica</p>
+          <p class="crop-guide-description">Popular tropical fruit tree with many varieties.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Deep, well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Tropical and subtropical</span></div>
+            <div><b>Water</b><span>Regular for young trees; moderate for mature trees</span></div>
+            <div><b>Growing tip</b><span>Avoid waterlogging and allow canopy space.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Banana'] }}" alt="Banana crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Banana</h3>
+          <p class="crop-guide-scientific">Musa spp.</p>
+          <p class="crop-guide-description">Fast-growing fruit crop needing warmth and moisture.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Rich, well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Warm and humid tropical</span></div>
+            <div><b>Water</b><span>High; keep evenly moist, not waterlogged</span></div>
+            <div><b>Growing tip</b><span>Provide nutrients and protect from strong winds.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Pomegranate'] }}" alt="Pomegranate crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Pomegranate</h3>
+          <p class="crop-guide-scientific">Punica granatum</p>
+          <p class="crop-guide-description">Hardy fruit crop valued for its seeds and juice.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained loamy or sandy loam</span></div>
+            <div><b>Climate</b><span>Hot, dry to semi-arid</span></div>
+            <div><b>Water</b><span>Moderate; avoid overwatering</span></div>
+            <div><b>Growing tip</b><span>Maintain drainage and prune for airflow.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Lentil'] }}" alt="Lentil crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Lentil</h3>
+          <p class="crop-guide-scientific">Lens culinaris</p>
+          <p class="crop-guide-description">Protein-rich pulse crop often grown in cooler seasons.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained loam or sandy loam</span></div>
+            <div><b>Climate</b><span>Cool and relatively dry</span></div>
+            <div><b>Water</b><span>Low to moderate</span></div>
+            <div><b>Growing tip</b><span>Avoid waterlogging during flowering and pod formation.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Blackgram'] }}" alt="Blackgram crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Blackgram</h3>
+          <p class="crop-guide-scientific">Vigna mungo</p>
+          <p class="crop-guide-description">Protein-rich pulse used widely in South Asian cooking.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Warm</span></div>
+            <div><b>Water</b><span>Moderate; sensitive to waterlogging</span></div>
+            <div><b>Growing tip</b><span>Ensure drainage and avoid excessive irrigation.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Mungbean'] }}" alt="Mungbean crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Mungbean</h3>
+          <p class="crop-guide-scientific">Vigna radiata</p>
+          <p class="crop-guide-description">Short-duration pulse and useful plant-protein source.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained sandy loam or loam</span></div>
+            <div><b>Climate</b><span>Warm</span></div>
+            <div><b>Water</b><span>Moderate</span></div>
+            <div><b>Growing tip</b><span>Keep the field weed-free during early growth.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Mothbeans'] }}" alt="Mothbeans crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Mothbeans</h3>
+          <p class="crop-guide-scientific">Vigna aconitifolia</p>
+          <p class="crop-guide-description">Drought-tolerant pulse suited to arid regions.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Sandy, well-drained soil</span></div>
+            <div><b>Climate</b><span>Hot and dry</span></div>
+            <div><b>Water</b><span>Low; drought tolerant once established</span></div>
+            <div><b>Growing tip</b><span>Avoid excess irrigation and ensure drainage.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Pigeonpeas'] }}" alt="Pigeonpeas crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Pigeonpeas</h3>
+          <p class="crop-guide-scientific">Cajanus cajan</p>
+          <p class="crop-guide-description">Protein-rich pulse that tolerates dry periods.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Warm tropical and subtropical</span></div>
+            <div><b>Water</b><span>Moderate; relatively drought tolerant</span></div>
+            <div><b>Growing tip</b><span>Avoid waterlogged fields and allow time to mature.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Kidneybeans'] }}" alt="Kidneybeans crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Kidneybeans</h3>
+          <p class="crop-guide-scientific">Phaseolus vulgaris</p>
+          <p class="crop-guide-description">Pulse crop grown for its nutritious edible seeds.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Fertile, well-drained loamy soil</span></div>
+            <div><b>Climate</b><span>Mild to warm</span></div>
+            <div><b>Water</b><span>Regular, especially during flowering</span></div>
+            <div><b>Growing tip</b><span>Avoid excessive heat during flowering.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Chickpea'] }}" alt="Chickpea crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Chickpea</h3>
+          <p class="crop-guide-scientific">Cicer arietinum</p>
+          <p class="crop-guide-description">Important pulse and source of protein and dietary fibre.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Well-drained sandy loam or loam</span></div>
+            <div><b>Climate</b><span>Cool and relatively dry</span></div>
+            <div><b>Water</b><span>Low to moderate</span></div>
+            <div><b>Growing tip</b><span>Avoid excess irrigation and waterlogging.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="crop-guide-card">
+        <div class="crop-guide-image-wrap">
+          <img src="{{ crop_images['Coffee'] }}" alt="Coffee crop" loading="lazy">
+          <span class="crop-guide-tag">AgroBloom crop</span>
+        </div>
+        <div class="crop-guide-body">
+          <h3>Coffee</h3>
+          <p class="crop-guide-scientific">Coffea arabica / Coffea canephora</p>
+          <p class="crop-guide-description">Perennial plantation crop grown for its beans.</p>
+          <div class="crop-guide-details">
+            <div><b>Suitable soil</b><span>Deep, fertile, well-drained soil rich in organic matter</span></div>
+            <div><b>Climate</b><span>Warm and humid; varies by species</span></div>
+            <div><b>Water</b><span>Regular rainfall or irrigation without waterlogging</span></div>
+            <div><b>Growing tip</b><span>Provide suitable shade and protect from extremes.</span></div>
+          </div>
+        </div>
+      </article>
+  </div>
+  <p class="crop-guide-empty" id="cropGuideEmpty" hidden>No matching crops found. Try another search.</p>
+  <div class="crop-guide-cta">
+    <div><h3>Ready to choose a crop for your field?</h3>
+    <p>Enter your soil and weather values to get a machine-learning-based recommendation.</p></div>
+    <a href="#recommendation">Get a Recommendation →</a>
+  </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="form-section" id="about">
+
+    <div class="section-heading">
+
+        <h2>Smart Farming Starts Here 🌱</h2>
+
+        <p>
+            Make better farming decisions with data-driven crop recommendations.
+        </p>
+
+    </div>
+
+    <div class="about-cards">
+
+        <div class="row g-4">
+
+            <!-- CARD 1 -->
+
+            <div class="col-md-4">
+
+                <div class="about-card">
+
+                    <img
+                    src="https://www.cropin.com/wp-content/uploads/2024/11/Smart-Farming-vs.-Precision-Agriculture.webp"
+                    class="feature-image"
+                    alt="Green agricultural crop fields">
+
+                    <div class="about-icon">🌱</div>
+
+                    <h4>Smart Crop Prediction</h4>
+
+                    <p>
+                        Discover the most suitable crops for your
+                        land using Machine Learning technology.
+                    </p>
+
+                    <span class="about-tag">
+                        AI Powered Technology
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="col-md-4">
+
+                <div class="about-card">
+
+                    <img
+                    src="https://arccarticles.s3.amazonaws.com/Blog/Featured-image-6089603e9087340b9bdcbbb1-1779780578073-0.jpg"
+                    class="feature-image"
+                    alt="Soil and plant analysis">
+
+                    <div class="about-icon">🌦️</div>
+
+                    <h4>Soil & Climate Analysis</h4>
+
+                    <p>
+                        Analyse essential soil nutrients and
+                        environmental conditions for crop selection.
+                    </p>
+
+                    <span class="about-tag">
+                        Smart Data Analysis
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="col-md-4">
+
+                <div class="about-card">
+
+                    <img
+                   src="https://www.ierek.com/news/wp-content/uploads/2025/02/wepik-photo-mode-2022722-16315.jpeg"
+                    class="feature-image"
+                    alt="Golden agricultural crops">
+
+                    <div class="about-icon">🚜</div>
+
+                    <h4>Better Farming Decisions</h4>
+
+                    <p>
+                        Make informed agricultural decisions
+                        with intelligent crop recommendations.
+                    </p>
+
+                    <span class="about-tag">
+                        Smarter Agriculture
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CROP RECOMMENDATION SECTION -->
+
+<section class="form-section" id="recommendation">
+
+    {% set form_data = form_data or {} %}
+
+    <div class="section-heading">
+
+        <h2>Crop Recommendation System</h2>
+
+        <p>
+            Enter your soil and environmental details to discover the
+            most suitable crop for cultivation.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        {% if error %}
+        <div class="alert alert-danger" role="alert" style="max-width:1050px;margin:0 auto 22px;border-radius:14px;">
+            <strong>Unable to complete the recommendation:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="{{ url_for('predict') }}#recommendation" method="POST">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+            <div class="row g-4">
+
+                <!-- NITROGEN -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Nitrogen">
+                        Nitrogen (N)
+                    </label>
+
+                    <input type="number"
+                           id="Nitrogen"
+                           name="Nitrogen"
+                           placeholder="Enter Nitrogen"
+                           class="form-control"
+                           value="{{ form_data.get('Nitrogen', '') }}"
+                           required
+                           step="1">
+
+                </div>
+
+
+                <!-- PHOSPHORUS -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Phosporus">
+                        Phosphorus (P)
+                    </label>
+
+                    <input type="number"
+                           id="Phosporus"
+                           name="Phosporus"
+                           placeholder="Enter Phosphorus"
+                           class="form-control"
+                           value="{{ form_data.get('Phosporus', '') }}"
+                           required
+                           step="1">
+
+                </div>
+
+
+                <!-- POTASSIUM -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Potassium">
+                        Potassium (K)
+                    </label>
+
+                    <input type="number"
+                           id="Potassium"
+                           name="Potassium"
+                           placeholder="Enter Potassium"
+                           class="form-control"
+                           value="{{ form_data.get('Potassium', '') }}"
+                           required
+                           step="1">
+
+                </div>
+
+
+                <!-- TEMPERATURE -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Temperature">
+                        Temperature (°C)
+                    </label>
+
+                    <input type="number"
+                           id="Temperature"
+                           name="Temperature"
+                           placeholder="Enter Temperature"
+                           class="form-control"
+                           value="{{ form_data.get('Temperature', '') }}"
+                           required
+                           step="0.01">
+
+                </div>
+
+
+                <!-- HUMIDITY -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Humidity">
+                        Humidity (%)
+                    </label>
+
+                    <input type="number"
+                           id="Humidity"
+                           name="Humidity"
+                           placeholder="Enter Humidity"
+                           class="form-control"
+                           value="{{ form_data.get('Humidity', '') }}"
+                           required
+                           step="0.01">
+
+                </div>
+
+
+                <!-- PH -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Ph">
+                        Soil pH
+                    </label>
+
+                    <input type="number"
+                           id="Ph"
+                           name="Ph"
+                           placeholder="Enter pH value"
+                           class="form-control"
+                           value="{{ form_data.get('Ph', '') }}"
+                           required
+                           step="0.01">
+
+                </div>
+
+
+                <!-- RAINFALL -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label" for="Rainfall">
+                        Rainfall (mm)
+                    </label>
+
+                    <input type="number"
+                           id="Rainfall"
+                           name="Rainfall"
+                           placeholder="Enter Rainfall"
+                           class="form-control"
+                           value="{{ form_data.get('Rainfall', '') }}"
+                           required
+                           step="0.01">
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <div class="text-center mt-5">
+
+                <button type="submit" class="predict-btn">
+
+                    🌱 Get Recommendation →
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- PREDICTION RESULT -->
+
+        {% if result %}
+
+        <div class="crop-result-card" id="crop-result">
+
+            <div class="crop-result-heading">✓ &nbsp; Recommended Crop: {{ result.crop }}</div>
+
+            <div class="crop-result-layout">
+
+                <div>
+                    <img
+                        src="{{ result.image }}"
+                        class="crop-result-image"
+                        alt="{{ result.crop }} crop"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e7f0dc%22/></svg>';">
+                </div>
+
+                <div class="crop-result-main">
+                    <h3>{{ result.crop }}</h3>
+                    <p class="crop-scientific-name">Scientific Name: {{ result.scientific }}</p>
+                    <p class="crop-description">{{ result.description }}</p>
+                </div>
+
+                <div class="crop-detail-list">
+                    <div class="crop-detail">
+                        <strong>🌱 Suitable Soil</strong>
+                        <span>{{ result.soil }}</span>
+                    </div>
+                    <div class="crop-detail">
+                        <strong>☀️ Climate</strong>
+                        <span>{{ result.climate }}</span>
+                    </div>
+                    <div class="crop-detail">
+                        <strong>💧 Water Requirement</strong>
+                        <span>{{ result.water }}</span>
+                    </div>
+                    <div class="crop-detail">
+                        <strong>🌿 Growing Tips</strong>
+                        <span>{{ result.tip }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="crop-about">
+                <strong>💡 About {{ result.crop }}:</strong>
+                {{ result.description }}
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="form-section" id="features">
+
+    <div class="section-heading">
+
+        <h2>Why Choose AgroBloom?</h2>
+
+        <p>
+            Technology-driven solutions for smarter agricultural decisions.
+        </p>
+
+    </div>
+
+    <div class="row g-4 mt-3">
+
+        <!-- CARD 1 -->
+
+        <div class="col-md-4">
+
+            <div class="form-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900"
+                class="feature-image"
+                alt="Young plants growing in soil">
+
+                <h4>🌱 Smart Prediction</h4>
+
+                <p>
+                    Uses Machine Learning to recommend suitable crops.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="col-md-4">
+
+            <div class="form-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+                class="feature-image"
+                alt="Agricultural fields and environment">
+
+                <h4>🌦️ Soil Analysis</h4>
+
+                <p>
+                    Considers soil nutrients and environmental conditions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="col-md-4">
+
+            <div class="form-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=900"
+                class="feature-image"
+                alt="Golden crops in agricultural fields">
+
+                <h4>🚜 Easy to Use</h4>
+
+                <p>
+                    Simple interface for quick crop recommendations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h5>🌱 AgroBloom</h5>
+
+    <p class="footer-tagline">Grow Smart &nbsp; • &nbsp; Farm Better &nbsp; • &nbsp; Live Greener</p>
+
+    <p>© 2026 AgroBloom. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.getElementById("cropGuideSearch");
+  const cards = Array.from(document.querySelectorAll(".crop-guide-card"));
+  const empty = document.getElementById("cropGuideEmpty");
+  const count = document.getElementById("cropGuideCount");
+  if (!input) return;
+  const guide = document.getElementById("crop-guide");
+  const openGuide = () => { guide.classList.add("open"); document.body.classList.add("guide-open"); guide.scrollTop = 0; };
+  const closeGuide = () => { guide.classList.remove("open"); document.body.classList.remove("guide-open"); };
+  document.querySelectorAll("[data-open-guide]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openGuide(); }));
+  document.getElementById("cropGuideClose").addEventListener("click", closeGuide);
+  guide.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", closeGuide));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeGuide(); });
+  if (location.hash === "#crop-guide") openGuide();
+  input.addEventListener("input", function () {
+    const term = this.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(card => {
+      const match = card.textContent.toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    empty.hidden = shown !== 0;
+    count.textContent = shown + (shown === 1 ? " crop" : " crops");
+  });
+});
+</script>
+
+</body>
+
+</html>

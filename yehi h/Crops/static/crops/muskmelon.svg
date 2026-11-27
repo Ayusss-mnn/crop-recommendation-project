@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3edb9"/>
+      <stop offset="100%" stop-color="#f7faef"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78923d" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#78923d" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="600" fill="url(#bg)"/>
+  <circle cx="820" cy="120" r="76" fill="#ffffff" opacity=".38"/>
+  <circle cx="160" cy="120" r="44" fill="#ffffff" opacity=".32"/>
+  <path d="M0 430 Q220 320 430 430 T1000 410 V600 H0Z" fill="url(#hill)"/>
+  <path d="M0 500 Q240 400 500 500 T1000 480 V600 H0Z" fill="#78923d" opacity=".14"/>
+  <g fill="none" stroke="#78923d" stroke-width="5" opacity=".35">
+    <path d="M85 480 Q115 420 145 480 M125 490 Q160 420 195 490"/>
+    <path d="M805 485 Q840 410 875 485 M850 490 Q890 410 930 490"/>
+  </g>
+  <rect x="275" y="90" width="450" height="420" rx="42" fill="#ffffff" opacity=".34" stroke="#ffffff" stroke-width="5"/>
+  <text x="500" y="330" text-anchor="middle" font-size="178" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🍈</text>
+  <text x="500" y="430" text-anchor="middle" font-size="48" font-weight="700" fill="#244b2a" font-family="Arial, sans-serif">Muskmelon</text>
+  <text x="500" y="474" text-anchor="middle" font-size="21" letter-spacing="4" fill="#78923d" font-family="Arial, sans-serif">AGROBLOOM CROP GUIDE</text>
+</svg>
